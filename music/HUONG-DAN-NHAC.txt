@@ -1,0 +1,49 @@
+HOLIDAY GLOW 3D  /  HƯỚNG DẪN NHẠC
+────────────────────────────────────
+
+Mở index.html, nhấn ▶ trên một thẻ để bắt đầu. Trình duyệt cần
+thao tác đầu tiên của bạn để bật âm thanh. Không cần kết nối mạng.
+
+DÙNG MP3 LÂU DÀI
+
+Chép các bản thu bạn có quyền sử dụng vào cùng thư mục với tệp
+hướng dẫn này (D:\3D\music\). Đặt tên chính xác như bên dưới.
+
+Giáng Sinh  ·  Cây thông Noel và Người tuyết
+
+  last-christmas.mp3
+  Last Christmas — Beth (bản cover piano)
+
+  all-i-want-for-christmas.mp3
+  All I Want for Christmas Is You — Mariah Carey
+
+Năm Mới  ·  Pháo hoa và Cây mai Tết
+
+  happy-new-year.mp3
+  Happy New Year — ABBA
+
+  Hai thẻ Năm Mới tự lặp lại Happy New Year.
+
+Nếu Windows đang ẩn phần mở rộng, tránh đặt đuôi .mp3 hai lần.
+Sau khi chép tệp, mở lại trang và nhấn ▶. Dùng hai nút hai bên
+nút phát để đổi bài Giáng Sinh. Chỉ một thẻ phát nhạc mỗi lần.
+
+GẮN NHẠC TẠM THỜI
+
+Bấm “Gắn MP3 gốc”, chọn “Chọn MP3” cạnh đúng tên bài, rồi bấm
+“Xong”. Tệp được dùng chung cho hai thẻ cùng mùa. Bấm “Đổi” để
+chọn bản khác hoặc “Gỡ” để dùng lại nhạc mặc định. Trình duyệt
+chỉ dùng tệp trên máy, không tải lên mạng, không chép hay xóa tệp.
+Lựa chọn này hết hiệu lực khi tải lại hoặc đóng trang.
+
+THỨ TỰ PHÁT
+
+1. MP3 vừa chọn cho bài đó.
+2. MP3 đặt trong thư mục music nếu chưa chọn tệp tạm.
+3. Nếu thiếu tệp hoặc tệp không phát được, Web Audio sẽ chơi một
+   giai điệu không lời theo mùa. Dòng “Nhạc tổng hợp” phân biệt
+   nhạc minh họa với bản thu. Ba tệp MP3 đã có sẵn trong music.
+
+Nếu tệp vừa gắn bị lỗi, hãy gỡ tệp đó để nghe MP3 trong thư mục.
+Nếu không nghe thấy âm thanh, hãy kiểm tra âm lượng, trạng thái
+tắt tiếng của thẻ trình duyệt và thử nhấn ▶ một lần nữa.

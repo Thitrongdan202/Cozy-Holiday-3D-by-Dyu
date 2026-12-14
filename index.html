@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Holiday Glow 3D — Noel &amp; Tết Interactive Widgets</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/three.min.js"></script>
+  <script defer src="js/scene-xmas.js"></script>
+  <script defer src="js/scene-newyear.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 0C13.5 9 15 10.5 24 12 15 13.5 13.5 15 12 24 10.5 15 9 13.5 0 12 9 10.5 10.5 9 12 0Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24">
+        <path d="M9 17.5V5l11-2v12.5M9 9l11-2"/>
+        <ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/>
+      </symbol>
+      <symbol id="snow" viewBox="0 0 24 24">
+        <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.5l4-1.1L6.5 5.3m11 13.4-1.1-4.1 4-1.1M3.6 13.5l4 1.1-1.1 4.1m11-13.4-1.1 4.1 4 1.1"/>
+      </symbol>
+      <symbol id="spin" viewBox="0 0 24 24"><path d="M8 17c-4-1-6-2.7-6-5 0-3.3 4.5-6 10-6s10 2.7 10 6c0 2.9-3.8 5.4-9.5 5.9m3.5-3.5-3.5 3.5L16 21"/></symbol>
+      <symbol id="loop" viewBox="0 0 24 24"><path d="M20 9a8.6 8.6 0 0 0-15-2L3 10m0-6v6h6m-5 5a8.6 8.6 0 0 0 15 2l2-3m0 6v-6h-6"/></symbol>
+      <symbol id="palette" viewBox="0 0 24 24">
+        <path d="M12 2.5a9.5 9.5 0 0 0 0 19c4 0 1-4 3-5.5 1.7-1.3 6.5.9 6.5-4 0-5.2-4.3-9.5-9.5-9.5Z"/>
+        <path stroke-width="2.8" d="M7 14h0m1-5h0m4-2h0m4.5 2.5h0"/>
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5.7a1.4 1.4 0 0 1 2.2-1.2L17 11a1.2 1.2 0 0 1 0 2l-9.8 6.5A1.4 1.4 0 0 1 5 18.3Z"/><path stroke-width="2.5" d="M19 5.5v13"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8a1.6 1.6 0 0 1 2.5-1.3L20 10.7a1.55 1.55 0 0 1 0 2.6L8.5 20.5A1.6 1.6 0 0 1 6 19.2Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 6v12m9-12v12"/></symbol>
+
+      <!-- Flat UI placeholders. No canvas context is created here. -->
+      <symbol id="mark-fireworks" viewBox="0 0 96 96">
+        <path id="ray" d="M48 35Q49 21 39 15M34 12l-3-1M48 28q3-10 13-13"/>
+        <use href="#ray" transform="rotate(60 48 45)"/><use href="#ray" transform="rotate(120 48 45)"/>
+        <use href="#ray" transform="rotate(240 48 45)"/><use href="#ray" transform="rotate(300 48 45)"/>
+        <path d="M48 55q-8 7-10 23m10-23q7 8 9 16m-9-13v27m9-8 1 3m-21 4v2M10 46h.1M77 21h.1M82 64h.1"/>
+        <use href="#star" x="40" y="37" width="16" height="16"/><use href="#star" x="64" y="4" width="12" height="12"/>
+      </symbol>
+      <symbol id="mark-mai" viewBox="0 0 96 96">
+        <path id="petal" d="M31 28C29 14 38 5 48 12 58 5 67 14 65 28"/>
+        <use href="#petal" transform="rotate(72 48 51)"/><use href="#petal" transform="rotate(144 48 51)"/>
+        <use href="#petal" transform="rotate(216 48 51)"/><use href="#petal" transform="rotate(288 48 51)"/>
+        <circle cx="48" cy="51" r="6"/><path d="M48 45V34m6 15 10-3m-13 10 7 9m-13-9-7 9m4-16-10-3"/>
+        <path d="M48 34h.1M64 46h.1M58 65h.1M38 65h.1M32 46h.1" stroke-width="5"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <h1>Holiday Glow <em>3D</em></h1>
+      <nav aria-label="Lọc thẻ theo mùa">
+        <button data-filter="all" aria-pressed="true">Tất cả (4)</button>
+        <button data-filter="xmas" aria-pressed="false">Giáng Sinh</button>
+        <button data-filter="newyear" aria-pressed="false">Năm Mới</button>
+      </nav>
+      <div class="actions">
+        <button id="theme" aria-pressed="false" aria-label="Chế độ tối" title="Chế độ tối">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button id="attach"><svg><use href="#music"/></svg>Gắn MP3 gốc</button>
+      </div>
+    </header>
+    <section class="grid" aria-label="Thẻ lễ hội">
+      <article data-card="tree" data-season="xmas">
+        <h2>Cây thông Noel<button class="expand" aria-label="Phóng to Cây thông Noel"><svg><use href="#arrow"/></svg></button></h2>
+        <div class="panel">
+          <canvas id="canvas-tree" aria-label="Cây thông Noel"></canvas>
+          <button class="mode glass" id="snow-btn-tree" aria-pressed="true"><svg><use href="#snow"/></svg><span>Tuyết rơi: Bật</span></button>
+          <div class="dock glass">
+            <label class="rotation"><svg><use href="#spin"/></svg><input id="slider-tree" aria-label="Xoay cây thông" type="range" min="-180" max="180" value="0"><output for="slider-tree">0°</output></label>
+          </div>
+        </div>
+      </article>
+      <article data-card="snowman" data-season="xmas">
+        <h2>Người tuyết<button class="expand" aria-label="Phóng to Người tuyết"><svg><use href="#arrow"/></svg></button></h2>
+        <div class="panel">
+          <canvas id="canvas-snowman" aria-label="Người tuyết"></canvas>
+          <button class="mode glass" id="snow-btn-snowman" aria-pressed="true"><svg><use href="#snow"/></svg><span>Tuyết rơi: Bật</span></button>
+          <div class="dock glass">
+            <label class="rotation"><svg><use href="#spin"/></svg><input id="slider-snowman" aria-label="Xoay người tuyết" type="range" min="-180" max="180" value="0"><output for="slider-snowman">0°</output></label>
+          </div>
+        </div>
+      </article>
+      <article data-card="fireworks" data-season="newyear">
+        <h2>Pháo hoa<button class="expand" aria-label="Phóng to Pháo hoa"><svg><use href="#arrow"/></svg></button></h2>
+        <div class="panel">
+          <canvas id="canvas-fireworks" aria-label="Pháo hoa"></canvas>
+          <button class="mode glass" id="fw-style-btn" title="Đổi kiểu pháo hoa"><svg><use href="#palette"/></svg><span>Đa sắc</span></button>
+          <div class="dock glass">
+            <div class="launch">
+              <button id="launchFireworkBtn">Bắn pháo hoa</button>
+              <button id="autoFwBtn" aria-pressed="false"><svg><use href="#loop"/></svg>Tự bắn</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article data-card="mai" data-season="newyear">
+        <h2>Cây mai Tết<button class="expand" aria-label="Phóng to Cây mai Tết"><svg><use href="#arrow"/></svg></button></h2>
+        <div class="panel">
+          <canvas id="canvas-mai" aria-label="Cây mai Tết"></canvas>
+          <button class="mode glass" id="mai-spin-btn" aria-pressed="false"><svg><use href="#loop"/></svg><span>Tự xoay: Tắt</span></button>
+          <div class="dock glass">
+            <label class="rotation"><svg><use href="#spin"/></svg><input id="slider-mai" aria-label="Xoay cây mai" type="range" min="-180" max="180" value="0"><output for="slider-mai">0°</output></label>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <template id="player">
+    <div class="transport">
+      <button data-action="prev" aria-label="Bài trước"><svg><use href="#next"/></svg></button>
+      <button data-action="play" aria-label="Phát nhạc"><svg><use href="#play"/></svg></button>
+      <button data-action="next" aria-label="Bài tiếp"><svg><use href="#next"/></svg></button>
+    </div>
+    <div class="track glass" aria-hidden="true">
+      <i class="vinyl"></i><div><strong></strong><small></small></div>
+      <div class="meter"><i></i><i></i><i></i></div>
+    </div>
+  </template>
+  <dialog id="focus" aria-label="Thẻ phóng to"></dialog>
+  <dialog id="library" aria-labelledby="library-heading">
+    <button class="dismiss" aria-label="Đóng"><svg><use href="#close"/></svg></button>
+    <h2 id="library-heading">Gắn MP3 gốc</h2>
+    <p>Chọn tệp MP3 cho từng bài. Hai thẻ cùng mùa sẽ dùng chung tệp trong lần mở trang này.</p>
+    <div id="songs"></div>
+    <p>Để dùng lâu dài, lưu tệp vào thư mục <b>music</b> theo tên trong HUONG-DAN-NHAC.txt.</p>
+    <div id="status" role="status"></div>
+    <button id="done">Xong</button>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
