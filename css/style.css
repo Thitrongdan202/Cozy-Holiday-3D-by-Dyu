@@ -306,3 +306,42 @@ dialog[open]::backdrop{animation:veil .3s ease-out}
   #attach svg{display:none}
   #attach{padding:0 6px;font-size:10px}
 }
+
+/* Cat coat swatches. The glass strip shares the mode button's right edge. */
+.cat-palette{
+  top:calc(var(--gutter) + 39px);right:var(--gutter);z-index:2;
+  display:flex;align-items:center;padding:1px 4px;border-radius:30px;
+  background-color:#16142e61;
+}
+.cat-palette button{
+  width:24px;height:26px;position:relative;border-radius:50%;touch-action:manipulation;
+}
+.cat-palette button::before{
+  content:"";width:15px;height:15px;border-radius:50%;
+  background:linear-gradient(140deg,var(--coat) 36%,var(--patch) 39%);
+  box-shadow:inset 0 0 0 1px #ffffff50,0 1px 2px #12102255;
+  transition:transform .17s ease,box-shadow .17s ease;
+}
+.cat-palette button[aria-pressed=true]::before{
+  transform:scale(1.075);
+  box-shadow:0 0 0 1.5px white,0 0 7px 1px #ffffff80;
+}
+.cat-palette button::after{
+  content:attr(aria-label);position:absolute;top:calc(100% + 6px);
+  padding:4px 8px;border-radius:10px;background:#211d32ef;color:#fff;
+  font:500 11px/1.35 "Segoe UI",sans-serif;pointer-events:none;
+  opacity:0;transition:opacity .13s ease;
+}
+.cat-palette button:last-child::after{right:-3px}
+.cat-palette button:focus-visible::after{opacity:1}
+@media(hover:hover){
+  .cat-palette button:hover::after{opacity:1}
+  .cat-palette button[aria-pressed=false]:hover::before{transform:scale(1.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cat-palette button::before,.cat-palette button::after{transition:none}
+}
+@container (max-width:400px){
+  .cat-palette button{width:22px;height:24px}
+  .cat-palette button::before{width:14px;height:14px}
+}
