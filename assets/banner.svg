@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">Holiday Glow 3D</title>
+  <desc id="desc">Bốn thẻ tương tác cho Giáng Sinh và Năm Mới. Một chú mèo ngồi ngắm trăng trên đồi tuyết.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".3">
+      <stop stop-color="#ffe5ed" stop-opacity=".48"/><stop offset=".5" stop-color="#FAF9FC"/><stop offset="1" stop-color="#e2ddff" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#1a1b33"/><stop offset=".6" stop-color="#343a63"/><stop offset="1" stop-color="#968bb0"/>
+    </linearGradient>
+    <rect id="card" width="264" height="190" rx="23"/>
+    <clipPath id="edge"><use href="#card"/></clipPath>
+    <g id="pine" fill="#484b71">
+      <path d="M0 -54 -12 -26 -7 -27 -18 -6 -12 -8 -21 9 21 9 12 -8 18 -6 7 -27 12 -26Z"/>
+      <path fill="#b7bad9" d="M0 -54 -9 -33 -3 -35 0 -32 3 -36 9 -33Z"/>
+    </g>
+  </defs>
+  <rect width="1200" height="340" rx="28" fill="#FAF9FC"/>
+  <rect width="1200" height="340" rx="28" fill="url(#paper)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="85" y="94" font-size="16" font-weight="600" letter-spacing="4" fill="#805877">BỘ THẺ MÙA LỄ HỘI</text>
+    <text x="80" y="190" font-family="Georgia, serif" font-size="82" letter-spacing="-3" fill="#312d3c">Holiday Glow <tspan fill="#9c6897" font-style="italic">3D</tspan></text>
+    <text x="85" y="249" font-size="25" fill="#625d70">Bốn khung cảnh tương tác cho Giáng Sinh và Năm Mới</text>
+  </g>
+  <g stroke="white" stroke-width="5">
+    <use href="#card" transform="translate(718 108) rotate(-15)" fill="#dbb1bc"/>
+    <use href="#card" transform="translate(889 41) rotate(15)" fill="#acabcf"/>
+  </g>
+  <g transform="translate(785 80) rotate(-3 132 95)">
+    <use href="#card" y="7" fill="#312d3c" opacity=".1"/>
+    <use href="#card" fill="url(#night)" stroke="white" stroke-width="9"/>
+    <g clip-path="url(#edge)">
+      <path fill="#fff0c9" d="M61 25a21 21 0 1 0 18 34A23 23 0 0 1 61 25"/>
+      <path stroke="#fff4df" stroke-width="3" stroke-linecap="round" d="M20 66h0M100 46h0M167 30h0M201 69h0M128 18h0M85 98h0M228 30h0M179 86h0M40 87h0M238 95h0M144 60h0"/>
+      <path fill="#8686ac" d="M0 110Q48 93 112 122T264 102V190H0Z"/>
+      <use href="#pine" transform="translate(27 127) scale(.8)"/><use href="#pine" transform="translate(54 133) scale(.55)"/>
+      <use href="#pine" transform="translate(240 132) scale(1.1)"/><use href="#pine" transform="translate(211 131) scale(.62)"/>
+      <path fill="#c1c6e4" d="M0 135Q87 148 162 127Q230 110 264 138V190H0Z"/>
+      <path fill="#e1ebff" d="M0 124Q66 116 160 145T264 143V190H0Z"/>
+      <ellipse cx="141" cy="167" rx="58" ry="6" fill="#b3bad9"/>
+      <g stroke="#2b1e26" stroke-width="3" stroke-linejoin="round">
+        <g fill="none" stroke-linecap="round">
+          <path d="M145 159Q199 179 196 146" stroke-width="17"/>
+          <path d="M145 159Q199 179 196 146" stroke="#d8d3ce" stroke-width="11"/>
+          <path d="M196 146Q197 153 193 158" stroke="#e89858" stroke-width="11"/>
+        </g>
+        <path fill="#f4ece4" d="M115 114Q75 174 131 167Q191 174 149 114Z"/>
+        <circle cx="119" cy="148" r="9" fill="#e89858" stroke="none"/>
+        <path fill="#ce5864" d="M103 111Q130 122 161 111L158 127Q130 133 105 126Z"/>
+        <path fill="none" stroke="#ffdfb6" d="M106 120Q130 126 158 120"/>
+        <path fill="#f4ece4" d="M93 93L96 63Q99 56 118 75Q131 72 145 75Q166 56 168 65L171 94Q183 120 132 120Q81 120 93 93Z"/>
+        <path fill="#e89858" stroke="none" d="M145 77Q165 59 166.5 65L169.5 94Q150 98 145 77"/>
+      </g>
+    </g>
+  </g>
+</svg>
