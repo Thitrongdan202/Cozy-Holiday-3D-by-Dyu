@@ -10,7 +10,9 @@
   <script defer src="js/three.min.js"></script>
   <script defer src="js/cat-3d.js"></script>
   <script defer src="js/scene-xmas.js"></script>
+  <script defer src="js/pet-interact.js"></script>
   <script defer src="js/scene-newyear.js"></script>
+  <script defer src="js/scene-hero.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -58,7 +60,7 @@
     <header>
       <h1>Holiday Glow <em>3D</em></h1>
       <nav aria-label="Lọc thẻ theo mùa">
-        <button data-filter="all" aria-pressed="true">Tất cả (4)</button>
+        <button data-filter="all" aria-pressed="true">Tất cả (5)</button>
         <button data-filter="xmas" aria-pressed="false">Giáng Sinh</button>
         <button data-filter="newyear" aria-pressed="false">Năm Mới</button>
       </nav>
@@ -71,6 +73,27 @@
       </div>
     </header>
     <section class="grid" aria-label="Thẻ lễ hội">
+      <article data-card="hero" data-season="newyear">
+        <h2>Pháo hoa lời chúc<button class="expand" aria-label="Phóng to Pháo hoa lời chúc"><svg><use href="#arrow"/></svg></button></h2>
+        <div class="panel">
+          <canvas id="canvas-hero" aria-label="Mèo, cún và capybara ngắm pháo hoa bên hồ"></canvas>
+          <div class="wish-tools">
+            <button type="button" class="mode glass" id="hero-mix" aria-pressed="false"><svg aria-hidden="true"><use href="#loop"/></svg><span>Hỗn hợp: Tắt</span></button>
+            <button type="button" class="mode glass" id="hero-color" title="Đổi màu pháo hoa"><i></i><span>Vàng kem</span></button>
+          </div>
+          <div class="dock glass">
+            <label class="wish-field">
+              <textarea id="hero-message" rows="2" maxlength="90" wrap="soft" spellcheck="false" aria-label="Lời chúc, tối đa 12 chữ, dùng dấu gạch chéo hoặc Enter để ngắt dòng" placeholder="Nhập lời chúc (tối đa 12 chữ)..."></textarea>
+              <span id="hero-count">0/12</span>
+            </label>
+            <button id="hero-launch">Bắn chữ</button>
+            <button type="button" id="hero-burst">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21q2-7 7-10m2 2q2 3 1 7m2-9q4 .5 6 3m-6-6q2-2 5-2m-8 0q.5-3 2-4M10 7Q9 4 6 3m2 7q-3-1-6 0m1 5 2-1m14 2 1 2"/></svg>
+              Pháo hoa
+            </button>
+          </div>
+        </div>
+      </article>
       <article data-card="tree" data-season="xmas">
         <h2>Cây thông Noel<button class="expand" aria-label="Phóng to Cây thông Noel"><svg><use href="#arrow"/></svg></button></h2>
         <div class="panel">

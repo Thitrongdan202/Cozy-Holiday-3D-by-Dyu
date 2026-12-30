@@ -256,5 +256,25 @@
     bass.start(); bass.stop(now+.6);
   }
 
-  window.FestiveAudio = {playlists,toggle,skip,stop,attach,unlock,playFireworkSfx};
+  // A short, soft pop shared by both lakes. Limit rapid taps across pets.
+  let lastPet=-Infinity;
+  function playPetSfx(){
+    const time=performance.now();
+    if(time-lastPet<350)return;
+    const ctx=unlock();
+    if(!ctx)return;
+    lastPet=time;
+    const at=ctx.currentTime,osc=ctx.createOscillator(),amp=ctx.createGain();
+    osc.frequency.setValueAtTime(315,at);
+    osc.frequency.exponentialRampToValueAtTime(525,at+.055);
+    osc.frequency.exponentialRampToValueAtTime(410,at+.14);
+    amp.gain.setValueAtTime(0,at);
+    amp.gain.linearRampToValueAtTime(.024,at+.014);
+    amp.gain.exponentialRampToValueAtTime(.0001,at+.19);
+    osc.connect(amp).connect(output);
+    osc.start(at);osc.stop(at+.2);
+    osc.onended=()=>{osc.disconnect();amp.disconnect();};
+  }
+
+  window.FestiveAudio = {playPetSfx,playlists,toggle,skip,stop,attach,unlock,playFireworkSfx};
 })();

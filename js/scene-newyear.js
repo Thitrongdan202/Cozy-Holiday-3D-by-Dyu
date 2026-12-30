@@ -841,10 +841,11 @@
 
   // Foreground in local brush units, with the kitten's seat at (0, 0).
   // The pier and paper flecks are static. Rebuild them only on resize.
-  function lakeside(w,H,dockTop,dpr){
+  function lakeside(w,H,dockTop,dpr,pets){
     const scale=min(w/456,dockTop/301);
     if(!(scale>0))return ()=>{};
     const x=.805*w,y=dockTop-18*scale;
+    pets.place(0,x,y,scale);
     const rand=random(713),ink='#28243c';
     const leftPx=max(0,Math.floor(x-70*scale-.72*(H-y)-10));
     const topPx=max(0,Math.floor(y-16*scale));
@@ -935,7 +936,8 @@
         }
         ctx.globalAlpha=1;
       }
-      const breath=sin(time*1.92),swing=sin(time*1.25+.22*sin(time*.79));
+      const pet=pets.pose(ctx,0);
+      const breath=sin(time*1.92),swing=sin(time*1.25+.22*sin(time*.79))+1.67*pet.happy*sin(pet.wag);
       ctx.save();
       ctx.scale(1-.006*breath,1+.015*breath);
       paint(body,milk,1.6);
@@ -956,7 +958,7 @@
       // return follow the explosion, with a slight delay in the far ear.
       ctx.save();
       ctx.translate(-3,-65-.72*breath);
-      ctx.rotate(-.104+.009*sin(time*.72));
+      ctx.rotate(-.104+.009*sin(time*.72)-.124*pet.happy);
       for(const s of [-1,1]){
         let flick=0;
         for(const b of bursts){
@@ -965,7 +967,7 @@
         }
         ctx.save();
         ctx.translate(24*s,-13);ctx.scale(-s,1);
-        ctx.rotate(-clamp(.37*flick,-.115,.25));
+        ctx.rotate(-clamp(.37*flick,-.115,.25)-.49*pet.happy);
         paint(ear,s===1?honey:milk,1.6);
         paint(ear,flecks);
         rim(earRim,s);
@@ -1003,6 +1005,7 @@
     const ctx=canvas.getContext('2d',{alpha:false});
     const visible=visibility(canvas),rand=random(2027);
     canvas.style.touchAction='manipulation';canvas.style.cursor='crosshair';
+    const pets=window.createPetInteraction(canvas,['cat']);
     const styles=window.FestiveUI.styles;
     let w=0,h=0,H=0,dpr=1,land,sky,foreground;
     let prev=0,clock=0,auto=false,style=0,next=0,intro=true;
@@ -1056,7 +1059,7 @@
       dot(sky,x,y,u*9.5,0,1);dot(sky,x,y,u*3.8,1,1);
     }
     canvas.addEventListener('click',e=>{
-      if(!w)return;
+      if(!w||pets.consumes(e))return;
       const box=canvas.getBoundingClientRect();
       const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height*H/h;
       if(y<0||y>=1||x<0||x>1)return;
@@ -1077,7 +1080,7 @@
         w=width;H=height;dpr=ratio;
         const dockTop=canvas.parentNode.querySelector('.dock').offsetTop;
         h=Math.round(dockTop*.738*dpr)/dpr;
-        foreground=lakeside(w,H,dockTop,dpr);
+        foreground=lakeside(w,H,dockTop,dpr,pets);
         land=landscape(w,h,dpr);sky=buffer(w,h,dpr);
         ctx.setTransform(dpr,0,0,dpr,0,0);
       },
@@ -1114,7 +1117,9 @@
         sky.drawImage(land.ridge,0,0,w,h);
         ctx.drawImage(sky.canvas,0,0,w,h);
         water(ctx,sky.canvas,land,w,h,H,dpr,clock,bursts);
+        pets.step();
         foreground(ctx,clock,bursts,coat);
+        pets.overlay(ctx);
       }
     };
   }

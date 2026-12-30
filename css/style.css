@@ -345,3 +345,80 @@ dialog[open]::backdrop{animation:veil .3s ease-out}
   .cat-palette button{width:22px;height:24px}
   .cat-palette button::before{width:14px;height:14px}
 }
+
+/* The first grid slot also holds the invisible spacer while the hero is open. */
+[data-card=hero],.grid>.spacer:first-child{
+  grid-column:1/-1;--shadow:#36234e52;--sky:#231f47;--accent:#633f65;
+}
+[data-card=hero] .panel,.grid>.spacer:first-child .panel{height:clamp(400px,43vw,440px);aspect-ratio:auto}
+#focus:has([data-card=hero]){width:min(94vw,1480px)}
+#focus [data-card=hero] .panel{height:min(84vh,61vw,845px)}
+#focus [data-card=hero] .dock{max-width:1100px}
+[data-card=hero] .dock{
+  height:63px;padding:9px 13px;gap:10px;background-color:#1a123355;
+  display:grid;grid-template-columns:minmax(0,1.35fr) 100px 112px minmax(0,1fr);
+}
+.wish-tools{
+  position:absolute;top:var(--gutter);right:var(--gutter);display:flex;gap:7px;
+}
+.wish-tools .mode{position:static;gap:6px}
+#hero-mix[aria-pressed=true]{background-color:#63508499;border-color:#ffffff98}
+#hero-color i{width:11px;height:11px;border-radius:100%;background:var(--flare,#ffd27c);box-shadow:0 0 6px #fff3}
+#canvas-hero{cursor:crosshair}
+.wish-field,#hero-launch,#hero-burst{
+  display:flex;align-items:center;border-radius:15px;height:40px;
+  font-size:13px;font-weight:600;background:#fff1;border:1px solid #ffffff38;
+}
+.wish-field{gap:9px;padding:0 13px;background:#17112d50;cursor:text;min-width:0}
+.wish-field:focus-within{border-color:#ece1ff}
+#hero-message{
+  background:none;color:#fff;caret-color:#ece1ff;font:500 14px/18px "Segoe UI",sans-serif;
+  height:20px;padding:1px 0;margin:0;flex:1;min-width:0;resize:none;overflow:auto;scrollbar-width:none;border:none;outline:none;
+}
+#hero-message.multiline{height:38px}
+#hero-message::placeholder{color:#fffD;font-size:13px}
+#hero-count,.wish-time{white-space:nowrap;font:12px "Segoe UI",sans-serif;color:#fffe;font-variant-numeric:tabular-nums}
+#hero-count{font-size:11px;color:#e8deff}
+#hero-launch{color:#53377e;background:#F2ECFA;border:none}
+#hero-burst svg{width:17px;height:17px;stroke-width:1.55}
+#hero-burst:hover{background:#fff2}
+#hero-launch:hover{background:#fffaff}
+[data-card=hero] .transport{gap:11px;padding:0 4px 0 0;margin-left:6px}
+[data-card=hero] .transport::before{margin-right:6px}
+[data-card=hero] .transport button{flex:none}
+.wish-progress{height:4px;flex:1;overflow:hidden;background:#fff4;border-radius:3px}
+.wish-progress i{display:block;background:#f2ecfa;height:100%;transform-origin:left;transform:scaleX(0)}
+[data-card=hero] .track{max-width:calc(100% - 280px)}
+@media(max-width:760px){
+  #focus [data-card=hero] .panel{height:min(86vh,680px)}
+  [data-card=hero] .panel,.grid>.spacer:first-child .panel{height:clamp(414px,110vw,480px)}
+}
+@container (max-width:875px){
+  #hero-message{height:38px}
+  #hero-message::placeholder{font-size:12px}
+}
+@container (max-width:730px){
+  [data-card=hero] .dock{
+    height:103px;padding:8px;gap:5px 8px;grid-template-columns:minmax(0,1fr) 96px;grid-template-rows:42px 38px;
+    left:10px;right:10px;bottom:10px;
+  }
+  #hero-burst{grid-column:2;grid-row:2;font-size:12px;height:36px;gap:5px}
+  [data-card=hero] .transport{grid-area:2/1;margin:0;gap:9px;padding:0 3px}
+  [data-card=hero] .transport::before{display:none}
+  .wish-field{padding:0 9px;gap:4px}
+  #hero-message::placeholder{font-size:11px}
+  .wish-time{font-size:11px}
+}
+@container (max-width:480px){
+  .wish-tools{flex-direction:column;align-items:stretch;gap:5px;top:12px;right:12px}
+  .wish-tools .mode{font-size:11px;height:29px;padding:0 9px}
+  [data-card=hero] .track{max-width:calc(100% - 153px);top:12px;left:12px}
+}
+@container (max-width:360px){
+  [data-card=hero] .dock{grid-template-columns:minmax(0,1fr) 83px}
+  #hero-message::placeholder{font-size:10px}
+  #hero-burst{font-size:11px;gap:3px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #focus [data-card=hero] .panel{height:max(280px,92vh)}
+}
