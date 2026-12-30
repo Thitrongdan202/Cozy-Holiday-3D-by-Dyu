@@ -1,56 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
   <title id="title">Holiday Glow 3D</title>
-  <desc id="desc">Bốn thẻ tương tác cho Giáng Sinh và Năm Mới. Một chú mèo ngồi ngắm trăng trên đồi tuyết.</desc>
+  <desc id="description">Góc nhỏ tương tác cho mùa Giáng Sinh &amp; Năm Mới. Bên hồ, mèo, cún và capybara đội quýt cùng ngắm pháo hoa.</desc>
   <defs>
-    <linearGradient id="paper" x2="1" y2=".3">
-      <stop stop-color="#ffe5ed" stop-opacity=".48"/><stop offset=".5" stop-color="#FAF9FC"/><stop offset="1" stop-color="#e2ddff" stop-opacity=".72"/>
+    <linearGradient id="night" x2="100%" y2="25%">
+      <stop stop-color="#121d40"/>
+      <stop offset=".47" stop-color="#292342"/>
+      <stop offset="1" stop-color="#65263f"/>
     </linearGradient>
-    <linearGradient id="night" x2="0" y2="1">
-      <stop stop-color="#1a1b33"/><stop offset=".6" stop-color="#343a63"/><stop offset="1" stop-color="#968bb0"/>
+    <linearGradient id="haze" x2="0" y2="100%">
+      <stop stop-color="#cea5dc" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#e99bb9" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#ffc496" stop-opacity=".85"/>
     </linearGradient>
-    <rect id="card" width="264" height="190" rx="23"/>
-    <clipPath id="edge"><use href="#card"/></clipPath>
-    <g id="pine" fill="#484b71">
-      <path d="M0 -54 -12 -26 -7 -27 -18 -6 -12 -8 -21 9 21 9 12 -8 18 -6 7 -27 12 -26Z"/>
-      <path fill="#b7bad9" d="M0 -54 -9 -33 -3 -35 0 -32 3 -36 9 -33Z"/>
+    <linearGradient id="far">
+      <stop stop-color="#676796"/><stop offset="1" stop-color="#98526d"/>
+    </linearGradient>
+    <linearGradient id="ridge">
+      <stop stop-color="#343761"/><stop offset="1" stop-color="#5f334e"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="100%">
+      <stop stop-color="#77506b"/><stop offset=".21" stop-color="#453653"/><stop offset="1" stop-color="#201f3c"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="100%">
+      <stop stop-color="#9294bc"/><stop offset="1" stop-color="#454876"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#ffe6c3" stop-opacity=".26"/><stop offset="1" stop-color="#f5d6e1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#ffac7d" stop-opacity=".3"/><stop offset="1" stop-color="#ff9c89" stop-opacity="0"/>
+    </radialGradient>
+    <path id="pine" d="M0 0Q-3 17-11 27L-5 25Q-8 35-17 44L-9 41Q-14 54-23 61L-12 59Q-17 71-29 81L-16 78Q-24 94-35 99Q-22 98-19 96L-22 100L-3 96V110H3V96L20 100L18 96L34 99Q24 91 17 78L29 82Q17 70 13 59L23 62Q14 53 10 41L17 44Q9 35 6 25L11 28Q3 17 0 0Z"/>
+    <g id="grove">
+      <use xlink:href="#pine" transform="translate(0 25) scale(.55)"/>
+      <use xlink:href="#pine" transform="translate(23 7) scale(.7)"/>
+      <use xlink:href="#pine" transform="translate(49 30) scale(.54)"/>
+      <use xlink:href="#pine" transform="translate(66) scale(.83)"/>
+      <use xlink:href="#pine" transform="translate(91 24) scale(.65)"/>
+    </g>
+    <g id="dust" fill="#fff1d9">
+      <circle r="1.25"/><circle cx="36" cy="-19" r=".75"/><circle cx="18" cy="31" r=".85"/>
+      <circle cx="93" cy="9" r=".7"/><circle cx="65" cy="48" r="1.5"/><circle cx="121" cy="39" r=".8"/>
+      <circle cx="154" cy="-6" r="1.05"/><circle cx="176" cy="21" r=".65"/><circle cx="195" cy="44" r="1"/>
+    </g>
+    <g id="spray" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M0-12Q-3-54 0-77M5-18Q10-58 19-80M9-18Q27-54 36-64" stroke-width="1.35" stroke-dasharray="1 4 2 5 30 6 4 7 1 5"/>
+      <path d="M2-12Q8-32 8-52M9-22L19-49" opacity=".52"/>
+      <path d="M0-80h.2M20-84h.2M38-67h.2M15-64h.2" stroke-width="3"/>
+      <path d="M24-92h.1M32-70h.1M6-65h.1M15-47h.1" stroke-width="1.7"/>
+    </g>
+    <g id="bloom">
+      <circle r="105" fill="url(#blush)"/>
+      <use xlink:href="#spray"/>
+      <use xlink:href="#spray" transform="rotate(36) scale(.91)"/>
+      <use xlink:href="#spray" transform="rotate(72) scale(1 .96)"/>
+      <use xlink:href="#spray" transform="rotate(108) scale(.83)"/>
+      <use xlink:href="#spray" transform="rotate(144) scale(.9)"/>
+      <use xlink:href="#spray" transform="rotate(180)"/>
+      <use xlink:href="#spray" transform="rotate(216) scale(.91)"/>
+      <use xlink:href="#spray" transform="rotate(252)"/>
+      <use xlink:href="#spray" transform="rotate(288) scale(.88)"/>
+      <use xlink:href="#spray" transform="rotate(324) scale(.95)"/>
+      <circle r="3" fill="#ffedc4"/>
     </g>
   </defs>
-  <rect width="1200" height="340" rx="28" fill="#FAF9FC"/>
-  <rect width="1200" height="340" rx="28" fill="url(#paper)"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="85" y="94" font-size="16" font-weight="600" letter-spacing="4" fill="#805877">BỘ THẺ MÙA LỄ HỘI</text>
-    <text x="80" y="190" font-family="Georgia, serif" font-size="82" letter-spacing="-3" fill="#312d3c">Holiday Glow <tspan fill="#9c6897" font-style="italic">3D</tspan></text>
-    <text x="85" y="249" font-size="25" fill="#625d70">Bốn khung cảnh tương tác cho Giáng Sinh và Năm Mới</text>
+
+  <!-- Dusk, with a band of warm light over the lake -->
+  <path fill="url(#night)" d="M0 0H1200V340H0Z"/>
+  <path fill="url(#haze)" d="M0 85H1200V268H0Z"/>
+  <g opacity=".78">
+    <use xlink:href="#dust" x="15" y="38"/><use xlink:href="#dust" x="241" y="68"/>
+    <use xlink:href="#dust" transform="translate(503 18) scale(-1 .84)"/>
+    <use xlink:href="#dust" x="563" y="26"/><use xlink:href="#dust" transform="translate(935 54) scale(-1 .7)"/>
+    <use xlink:href="#dust" x="970" y="30"/><use xlink:href="#dust" x="1107" y="115"/>
+    <use xlink:href="#dust" transform="translate(290 143) scale(-.9 1)"/>
+    <use xlink:href="#dust" transform="translate(819 151) scale(.78)"/>
   </g>
-  <g stroke="white" stroke-width="5">
-    <use href="#card" transform="translate(718 108) rotate(-15)" fill="#dbb1bc"/>
-    <use href="#card" transform="translate(889 41) rotate(15)" fill="#acabcf"/>
+  <circle cx="177" cy="92" r="103" fill="url(#moonlight)"/>
+  <path fill="#ffedc4" d="M187 65a27 27 0 1 0 17 44a31 31 0 0 1-17-44Z"/>
+  <g fill="#f6ccdf" opacity=".13">
+    <path d="M0 155Q65 149 94 148L140 150L241 151L99 154Z"/>
+    <path d="M178 199L293 191L323 194L391 196Z"/>
+    <path d="M828 179L968 170L1001 173L1122 176Z"/>
+    <path d="M532 234Q680 225 701 228L903 234Z"/>
   </g>
-  <g transform="translate(785 80) rotate(-3 132 95)">
-    <use href="#card" y="7" fill="#312d3c" opacity=".1"/>
-    <use href="#card" fill="url(#night)" stroke="white" stroke-width="9"/>
-    <g clip-path="url(#edge)">
-      <path fill="#fff0c9" d="M61 25a21 21 0 1 0 18 34A23 23 0 0 1 61 25"/>
-      <path stroke="#fff4df" stroke-width="3" stroke-linecap="round" d="M20 66h0M100 46h0M167 30h0M201 69h0M128 18h0M85 98h0M228 30h0M179 86h0M40 87h0M238 95h0M144 60h0"/>
-      <path fill="#8686ac" d="M0 110Q48 93 112 122T264 102V190H0Z"/>
-      <use href="#pine" transform="translate(27 127) scale(.8)"/><use href="#pine" transform="translate(54 133) scale(.55)"/>
-      <use href="#pine" transform="translate(240 132) scale(1.1)"/><use href="#pine" transform="translate(211 131) scale(.62)"/>
-      <path fill="#c1c6e4" d="M0 135Q87 148 162 127Q230 110 264 138V190H0Z"/>
-      <path fill="#e1ebff" d="M0 124Q66 116 160 145T264 143V190H0Z"/>
-      <ellipse cx="141" cy="167" rx="58" ry="6" fill="#b3bad9"/>
-      <g stroke="#2b1e26" stroke-width="3" stroke-linejoin="round">
-        <g fill="none" stroke-linecap="round">
-          <path d="M145 159Q199 179 196 146" stroke-width="17"/>
-          <path d="M145 159Q199 179 196 146" stroke="#d8d3ce" stroke-width="11"/>
-          <path d="M196 146Q197 153 193 158" stroke="#e89858" stroke-width="11"/>
-        </g>
-        <path fill="#f4ece4" d="M115 114Q75 174 131 167Q191 174 149 114Z"/>
-        <circle cx="119" cy="148" r="9" fill="#e89858" stroke="none"/>
-        <path fill="#ce5864" d="M103 111Q130 122 161 111L158 127Q130 133 105 126Z"/>
-        <path fill="none" stroke="#ffdfb6" d="M106 120Q130 126 158 120"/>
-        <path fill="#f4ece4" d="M93 93L96 63Q99 56 118 75Q131 72 145 75Q166 56 168 65L171 94Q183 120 132 120Q81 120 93 93Z"/>
-        <path fill="#e89858" stroke="none" d="M145 77Q165 59 166.5 65L169.5 94Q150 98 145 77"/>
-      </g>
+  <g fill="none" stroke="#ffca9e" stroke-linecap="round" stroke-dasharray="2 6 1 6 7 5" opacity=".7">
+    <path d="M1031 239Q1077 200 1054 124"/><path d="M941 230Q932 207 951 173"/>
+  </g>
+  <use xlink:href="#bloom" transform="translate(1050 104) rotate(6) scale(.95)" color="#ffce91"/>
+  <use xlink:href="#bloom" transform="translate(955 157) rotate(16) scale(.54)" color="#ffb8bd"/>
+  <use xlink:href="#bloom" transform="translate(1158 144) rotate(-9) scale(.33)" color="#ffdeb1"/>
+
+  <!-- Distant hills, lights along the shore and broken reflections -->
+  <path fill="url(#far)" d="M0 185L64 176L115 198L177 207L215 199L260 214L317 202L381 223L471 232L519 225L590 241L652 229L695 231L793 216L837 218L922 198L968 207L1017 199L1067 207L1174 168L1200 177V277H0Z"/>
+  <path fill="url(#ridge)" d="M0 198Q82 184 217 234L287 222L351 238L412 232Q461 234 503 248L605 252L722 232L795 240L832 229L883 230L932 221L983 227L1093 201L1132 207L1200 188V272H0Z"/>
+  <path fill="#28253f" d="M0 246L165 219L285 236L351 242L388 249L466 248L555 257L640 255L701 249L734 250L789 242L882 253L979 236L1025 242L1095 233L1200 224V268H0Z"/>
+  <path fill="url(#water)" d="M0 264H1200V340H0Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#ffca96" stroke-width="3" stroke-dasharray=".2 8 .2 5 1 28 .2 25" d="M335 259h76m14 2h54m143-2h112m52-2h41m-67 4h19m64-2h69m206-15h47"/>
+    <path stroke="#ffdfa5" stroke-width="1.6" opacity=".72" d="M402 269h7m16 0h15m-22 5h13m-7 5h21m-25 4h6m210-15h8m42 2h13m-8 4h3m-11 5h20m-37 5h8m7 8h14m104-22h11m39 2h19m-17 4h13"/>
+    <path stroke="#ffc3b5" stroke-width="2.2" opacity=".45" d="M899 269h31m6 0h24m-137 8h32m26 0h45m-62 5h24m-101 5h51m19 1h88m-130 6h28m22 0h27m-104 9h106m-143 7h47m-89 12h126m-148 8h24"/>
+    <path stroke="#c3b8e6" opacity=".45" d="M346 274h50m106-6h29m12 0h36m-35 6h72m-244 7h40m53 3h93m105 6h64m-326 3h94m103 3h23m-113 10h93m83-4h43m-228 14h84m40-3h27m-41 16h97m73 0h66"/>
+  </g>
+  <g fill="#353354">
+    <use xlink:href="#grove" transform="translate(91 191) scale(.84)"/>
+    <use xlink:href="#grove" transform="translate(246 216) scale(.59)"/>
+    <use xlink:href="#grove" transform="translate(304 228) scale(.46)"/>
+    <use xlink:href="#grove" transform="translate(62 185)"/>
+  </g>
+  <path fill="#333253" d="M0 240Q145 223 240 252Q294 276 375 269L419 279Q349 286 276 285L0 317Z"/>
+  <path fill="#a7a2c6" d="M0 237Q160 234 240 251T375 269Q325 283 200 262L0 282Z"/>
+  <g transform="translate(195 226)">
+    <path fill="#302840" d="M0 30V5L20-10L39 4H62V29Z"/>
+    <path fill="#decbda" d="M-6 7L18-14H45L67 5L36 4L19-9L-2 9Z"/>
+    <circle cx="22" cy="14" r="40" fill="url(#blush)"/>
+    <path fill="#ffdc9e" d="M11 9h7v9h-7zm10 0h7v9h-7zm22 2h6v8h-6zm9 0h5v8h-5z"/>
+  </g>
+  <path fill="url(#snow)" d="M0 279Q110 270 166 289Q253 312 312 306T520 340H0Z"/>
+  <g fill="#242440">
+    <use xlink:href="#grove" transform="translate(-12 128) scale(1.85)"/>
+    <use xlink:href="#pine" transform="translate(289 195) scale(1.1)"/>
+  </g>
+  <g fill="#171a36">
+    <use xlink:href="#pine" transform="translate(42 67) scale(2.38)"/>
+    <use xlink:href="#pine" transform="translate(111 153) scale(1.57)"/>
+    <use xlink:href="#pine" transform="translate(230 224) scale(1.04)"/>
+    <path d="M0 297Q121 283 212 312T402 340H0Z"/>
+  </g>
+  <path d="M16 131L30 126M82 172L64 165M-4 209L13 203M80 248L92 244M136 222L125 218M74 207L96 214M254 257L274 254" stroke="#767fa9" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+
+  <!-- Three friends on the jetty -->
+  <path fill="#201c33" d="M899 297H1200V340H819Z"/>
+  <path fill="#483045" d="M900 296H1200V313H871Z"/>
+  <path fill="none" stroke="#b87776" stroke-width="2" d="M894 299L900 296H1200M854 322H947M1108 322H1200"/>
+  <g fill="#231c32" stroke="#ffbb91" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-6)">
+      <path d="M950 301Q940 289 952 272L953 268Q936 261 939 250L942 231Q944 226 959 241Q970 238 982 241Q994 227 996 232L999 252Q1000 262 986 268L986 273Q998 291 987 301"/>
+      <path d="M965 295Q950 307 935 298Q925 293 925 284Q924 277 919 279Q912 282 919 295Q931 315 962 304"/>
     </g>
+    <path d="M1006 300Q992 291 1007 269L1006 262Q994 255 1001 245Q1004 218 1009 219Q1013 217 1022 233Q1037 229 1046 232Q1058 214 1063 218L1069 242Q1074 255 1061 264L1060 270Q1074 296 1058 301"/>
+    <path d="M1027 296C1057 306 1057 267 1035 268C1018 267 1012 286 1023 289C1033 293 1026 278 1036 280Q1046 286 1032 288Q1023 289 1027 296Z" fill="#a37469"/>
+    <path d="M1083 301Q1065 298 1077 274Q1072 260 1081 247C1074 239 1083 232 1089 240Q1108 233 1125 240C1131 231 1141 238 1135 247Q1144 261 1139 274Q1152 298 1133 301"/>
+  </g>
+  <path d="M946 271Q964 275 981 271M949 273L939 283" fill="none" stroke="#8687b1" stroke-width="4.6" stroke-linecap="round"/>
+  <path fill="#f2b882" d="M1001 250Q1011 248 1019 257Q1032 267 1046 256Q1055 247 1070 248Q1068 264 1035 265Q1008 266 1001 250Z" opacity=".72"/>
+  <path d="M1098 235C1092 226 1102 220 1108 222C1122 217 1126 234 1115 236Z" fill="#fa9e56" stroke="#ffd383" stroke-width="1.5"/>
+  <path d="M1108 222Q1110 211 1126 214Q1117 223 1108 222Z" fill="#bbca87"/>
+  <path fill="none" stroke="#926275" stroke-linecap="round" d="M893 307h32m80 7h33m115-9h29m-214 24h69"/>
+
+  <g text-anchor="middle" transform="translate(0 -6)">
+    <text x="600" y="154" font-family="Georgia, 'Times New Roman', serif" font-size="82" letter-spacing="-3" fill="#fff4e6">Holiday Glow <tspan font-style="italic" fill="#ffc2b9">3D</tspan></text>
+    <text x="600" y="201" font-family="'Segoe UI', Arial, sans-serif" font-size="24" letter-spacing=".5" fill="#ffecdc">Góc nhỏ tương tác cho mùa Giáng Sinh &amp; Năm Mới</text>
   </g>
 </svg>
